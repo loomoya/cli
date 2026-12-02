@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 使用问题与讨论
+    url: https://github.com/loomoya/cli/discussions
+    about: 不确定是不是 Bug、或想聊用法与场景，请到 Discussions
+  - name: 安全问题
+    url: https://github.com/loomoya/cli/blob/main/SECURITY.md
+    about: 漏洞请勿公开提交，按这里的方式私下联系
+  - name: 云端账号与额度
+    url: https://github.com/loomoya/cloud/issues
+    about: 账号、额度、支付与 API Key 相关请到 cloud 仓库

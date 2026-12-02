@@ -1,0 +1,63 @@
+name: Bug 报告
+description: 报告 CLI 的可复现问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先搜索现有 Issue。安全问题不要用这个表单，见 SECURITY.md。
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 发生了什么
+      description: 实际行为与期望行为
+      placeholder: 执行 … 期望 …，实际得到 …
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 在空仓库执行 loomoya init .
+        2. 写入 AGENTS.md …
+        3. 执行 loomoya ingest .
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 输出 `loomoya --version`
+      placeholder: 0.3.4
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      placeholder: macOS 15.2 / Node 22.11.0
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: 报错原文
+      description: 注意先去掉令牌与隐私信息
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认
+      options:
+        - label: 我已搜索过现有 Issue
+          required: true
