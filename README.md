@@ -1,58 +1,63 @@
 # Loomoya CLI
 
-> 把散落的工程方法论编译成可运行的资产。
+**English** | [中文](./README.zh-CN.md)
 
-`loomoya` 命令行的公开入口。它读进仓库里的 `AGENTS.md`、`.cursor/rules/*.mdc`、
-`.github/copilot-instructions.md`、`SKILL.md` 等文件，抽取成结构化的方法论中间表示，
-再编译成技能、代理、护栏、验证器与流程，并输出一份面向人的编译报告。
+> Compile scattered engineering methodology into runnable assets.
 
-![Loomoya 本地控制台](https://cdn.jsdelivr.net/gh/loomoya/cli@main/assets/loomoya-ui.png)
+Public home of the `loomoya` command line. It reads the rules already living in your repository —
+`AGENTS.md`, `.cursor/rules/*.mdc`, `.github/copilot-instructions.md`, `SKILL.md` — extracts them into a
+structured methodology IR, compiles that into skills, agents, guardrails, validators and workflows,
+and emits a human-readable compilation report.
 
-## 安装
+![Loomoya local console](https://cdn.jsdelivr.net/gh/loomoya/cli@main/assets/loomoya-ui.png)
+
+## Install
 
 ```bash
-npm i -g loomoya-cli     # 需要 Node ≥ 20.10
+npm i -g loomoya-cli     # Node >= 20.10
 loomoya --version
 ```
 
-## 快速开始
+## Quick start
 
 ```bash
-loomoya init .                 # 读取仓库规范，生成方法论包
+loomoya init .                 # read repository rules, build a methodology pack
 loomoya ingest . --out .loomoya
-loomoya report /path/to/repo   # 只出报告，不改仓库
-loomoya ui .                   # 本地控制台，默认只绑 127.0.0.1
-loomoya doctor .               # 环境诊断，每项给可操作提示
+loomoya report /path/to/repo   # report only, does not modify the repo
+loomoya ui .                   # local console, binds 127.0.0.1 only
+loomoya doctor .               # environment diagnostics with actionable hints
 ```
 
-产物落在 `.loomoya/`：`report.md`（编译报告）、`methodology.yaml`（方法论包）、
-`manifest.yaml`（资产评审状态）、`audit.jsonl`（审计日志）、`assets/`（编译出的资产）。
+Output lands in `.loomoya/`: `report.md` (compilation report), `methodology.yaml` (methodology pack),
+`manifest.yaml` (asset review status), `audit.jsonl` (append-only audit log), `assets/` (compiled assets).
 
-## 常用命令
+## Common commands
 
 ```bash
-loomoya check . --staged          # 对暂存区跑 active 护栏
-loomoya verify .                  # 跑编译出的验证命令
-loomoya run . <asset-id>          # 执行技能或流程
-loomoya hook install .            # 装 pre-commit 钩子
-loomoya bench . repo-a repo-b     # 可复跑的基准指标
+loomoya check . --staged          # run active guardrails against the staged diff
+loomoya verify .                  # run the compiled verification commands
+loomoya run . <asset-id>          # execute a skill or workflow
+loomoya hook install .            # install the pre-commit hook
+loomoya bench . repo-a repo-b     # reproducible benchmark metrics
 ```
 
-完整命令与参数以 `loomoya --help` 为准。
+Run `loomoya --help` for the full command reference.
 
-## 相关
+## Related
 
 | | |
 | --- | --- |
 | npm | https://www.npmjs.com/package/loomoya-cli |
-| 云端服务 | https://cloud.loomoya.com |
-| IDE 与编辑器扩展 | https://github.com/loomoya/ide |
+| Cloud | https://cloud.loomoya.com |
+| Editor extensions | https://github.com/loomoya/ide |
+| Desktop | https://github.com/loomoya/desk |
 
-## 反馈
+## Feedback
 
-- 问题与建议：在本仓库开 Issue（请先搜索是否已有相同问题）
-- 安全问题：**不要开公开 Issue**，见 [SECURITY.md](./SECURITY.md)
+- Questions and bug reports: open an issue here (search first)
+- Security issues: **do not open a public issue**, see [SECURITY.md](./SECURITY.md)
 
 ## License
 
-命令行入口以 MIT 分发。方法论编译器内核为闭源产品，以编译产物交付。
+The command line entry point is distributed under MIT. The methodology compiler core is
+closed-source and delivered as compiled artifacts.
