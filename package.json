@@ -1,0 +1,13 @@
+{
+  "name": "loomoya-cli",
+  "version": "0.3.6",
+  "type": "module",
+  "description": "Loomoya runtime — compiled methodology execution, bundled single-file distribution.",
+  "license": "MIT",
+  "bin": { "loomoya": "dist/cli/index.js" },
+  "engines": { "node": ">=20.10.0" },
+  "dependencies": { "yaml": "^2.6.1" },
+  "repository": { "type": "git", "url": "git+https://github.com/loomoya/cli.git" },
+  "homepage": "https://loomoya.com",
+  "keywords": ["methodology", "guardrails", "cli", "ai-coding"]
+}
