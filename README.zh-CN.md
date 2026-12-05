@@ -72,7 +72,6 @@ loomoya bench . repo-a repo-b     # 可复跑的基准指标
 | `loomoya/ide` | 桌面 IDE（macOS DMG / Windows ZIP） |
 | `loomoya/plugins` | VS Code / JetBrains 编辑器扩展 |
 | `loomoya/cloud` | 云端服务（`cloud.loomoya.com`） |
-| `loomoya/desk` | Electron 桌面壳 |
 | `loomoya/skill-registry` | 实践包的机器可读目录 |
 
 ## 反馈

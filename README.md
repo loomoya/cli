@@ -76,7 +76,6 @@ prose methodology  →  source (private repo wjzhb/loomoya-cli)  →  esbuild bu
 | `loomoya/ide` | Desktop IDE (macOS DMG / Windows ZIP) |
 | `loomoya/plugins` | VS Code / JetBrains editor extensions |
 | `loomoya/cloud` | Cloud service (`cloud.loomoya.com`) |
-| `loomoya/desk` | Electron desktop shell |
 | `loomoya/skill-registry` | Machine-readable catalog of practice packs |
 
 ## Feedback
