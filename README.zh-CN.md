@@ -42,14 +42,38 @@ loomoya bench . repo-a repo-b     # 可复跑的基准指标
 
 完整命令与参数以 `loomoya --help` 为准。
 
-## 相关
+## 本仓库结构
 
-| | |
-| --- | --- |
-| npm | https://www.npmjs.com/package/loomoya-cli |
-| 云端服务 | https://cloud.loomoya.com |
-| 编辑器扩展 | https://github.com/loomoya/ide |
-| 桌面端 | https://github.com/loomoya/desk |
+> ⚠️ **本仓库只包含编译后的 bundle 产物**（闭源分发的开源侧）。源码在 private 仓库；
+> npm 包从这里发布。
+
+```
+.
+├── dist/
+│   ├── cli/index.js       # bundle 产物（单文件、minified）
+│   └── contract.json      # 对外契约（LSP 命令表 + 内置模型元数据）
+├── packs/                 # 出厂方法论包（随 CLI 分发）
+└── package.json           # 发布元数据（license=MIT，bin 指向 dist/cli/index.js）
+```
+
+## 双轨许可
+
+- **bundle 产物 + 出厂包（本仓库所有文件）**：MIT License（见 LICENSE）
+- **CLI 源码**：闭源，以闭源 License 分发编译产物
+
+```
+散文方法论  →  源码（private 仓库 wjzhb/loomoya-cli）  →  esbuild bundle  →  本仓库 / npm（bundle，MIT）
+```
+
+## 相关仓库
+
+| 仓库 | 内容 |
+|---|---|
+| `loomoya/ide` | 桌面 IDE（macOS DMG / Windows ZIP） |
+| `loomoya/plugins` | VS Code / JetBrains 编辑器扩展 |
+| `loomoya/cloud` | 云端服务（`cloud.loomoya.com`） |
+| `loomoya/desk` | Electron 桌面壳 |
+| `loomoya/skill-registry` | 实践包的机器可读目录 |
 
 ## 反馈
 

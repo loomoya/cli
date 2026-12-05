@@ -1,41 +1,90 @@
 # Loomoya CLI
 
-> ⚠️ **本仓库只包含编译后的 bundle 产物**（闭源分发的开源侧）。源码在 private 仓库；
-> npm 包从这里发布 —— 发布流程固化在 monorepo `.trae/skills/loomoya-release-sop/SKILL.md`。
+**English** | [简体中文](./README.zh-CN.md)
 
-`loomoya` 命令把散落在 `AGENTS.md` / `.cursor/rules/*.mdc` / `.github/instructions/*.md`
-里的工程方法论编译成可运行资产（技能 / 代理 / 护栏 / 验证器 / 流程），产出一份编译报告。
+> Compile scattered engineering methodology into runnable assets.
 
-## 安装
+The public entry point for the `loomoya` CLI. It reads the conventions already
+living in your repository — `AGENTS.md`, `.cursor/rules/*.mdc`,
+`.github/copilot-instructions.md`, `SKILL.md` — extracts them into a structured
+methodology IR, then compiles skills, agents, guardrails, verifiers and flows,
+and produces a human-readable compile report.
+
+![Loomoya local console](https://cdn.jsdelivr.net/gh/loomoya/cli@main/assets/loomoya-ui.png)
+
+## Install
 
 ```bash
-npm i -g loomoya-cli    # Node ≥ 20.10
+npm i -g loomoya-cli     # needs Node >= 20.10
+loomoya --version
 ```
 
-## 本仓库结构
+## Quick start
+
+```bash
+loomoya init .                 # read repo conventions, generate a methodology pack
+loomoya ingest . --out .loomoya
+loomoya report /path/to/repo   # report only, never touches the repo
+loomoya ui .                   # local console, binds to 127.0.0.1 only
+loomoya doctor .               # environment diagnostics with actionable hints
+```
+
+Artifacts land in `.loomoya/`: `report.md` (compile report),
+`methodology.yaml` (methodology pack), `manifest.yaml` (asset review state),
+`audit.jsonl` (append-only audit log), and `assets/` (compiled assets).
+
+## Common commands
+
+```bash
+loomoya check . --staged          # run active guardrails against the staged diff
+loomoya verify .                  # run compiled verification commands
+loomoya run . <asset-id>          # execute a skill or flow
+loomoya hook install .            # install a pre-commit hook
+loomoya bench . repo-a repo-b     # reproducible benchmark metrics
+```
+
+See `loomoya --help` for the full command surface.
+
+## Repository layout
+
+> ⚠️ **This repository contains only the compiled bundle** — the open-source
+> side of a closed-source product. The source lives in a private repository;
+> the npm package is published from here.
 
 ```
 .
 ├── dist/
-│   ├── cli/index.js       # bundle 产物（单文件、minified）
-│   └── contract.json      # 对外契约（LSP 命令表 + 内置模型元数据）
-├── packs/                 # 出厂方法论包（随 CLI 分发）
-└── package.json           # 发布元数据（license=MIT，bin 指向 dist/cli/index.js）
+│   ├── cli/index.js       # bundle artifact (single file, minified)
+│   └── contract.json      # public contract (LSP command table + bundled model metadata)
+├── packs/                 # factory methodology packs shipped with the CLI
+└── package.json           # publish metadata (license=MIT, bin → dist/cli/index.js)
 ```
 
-## 双轨许可
+## Dual licensing
 
-- **bundle 产物 + 出厂包（本仓库所有文件）**：MIT License（见 LICENSE）
-- **CLI 源码**：闭源，以闭源 License 分发编译产物
+- **Bundle artifact + factory packs (everything in this repo)**: MIT License (see LICENSE)
+- **CLI source**: proprietary; distributed only as compiled artifacts
 
 ```
-散文方法论  →  源码（private 仓库 wjzhb/loomoya-cli）  →  esbuild bundle  →  本仓库 / npm（bundle，MIT）
+prose methodology  →  source (private repo wjzhb/loomoya-cli)  →  esbuild bundle  →  this repo / npm (bundle, MIT)
 ```
 
-## 相关仓库
+## Related repositories
 
-| 仓库 | 内容 |
+| Repository | Contents |
 |---|---|
-| `loomoya/ide` | 桌面 IDE（macOS DMG / Windows ZIP） |
-| `loomoya/plugins` | VS Code / JetBrains 编辑器扩展 |
-| `loomoya/cloud` | 云端服务（`cloud.loomoya.com`） |
+| `loomoya/ide` | Desktop IDE (macOS DMG / Windows ZIP) |
+| `loomoya/plugins` | VS Code / JetBrains editor extensions |
+| `loomoya/cloud` | Cloud service (`cloud.loomoya.com`) |
+| `loomoya/desk` | Electron desktop shell |
+| `loomoya/skill-registry` | Machine-readable catalog of practice packs |
+
+## Feedback
+
+- Questions and ideas: open an Issue in this repository (please search first)
+- Security: **do not open a public Issue** — see [SECURITY.md](./SECURITY.md)
+
+## License
+
+The CLI entry point is distributed under MIT. The methodology compiler core is a
+closed-source product delivered as compiled artifacts.
