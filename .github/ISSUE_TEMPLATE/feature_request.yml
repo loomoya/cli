@@ -1,32 +1,48 @@
-name: 功能建议
-description: 提出新命令、新能力或改进想法
+name: Feature request
+description: Propose a new command, capability or improvement
 title: "[Feature] "
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        先说清楚要解决的问题，再说设想的方案。方案可以改，问题不能含糊。
+        State the problem first, then the shape you have in mind. The shape can change; the
+        problem must not be vague.
 
   - type: textarea
     id: problem
     attributes:
-      label: 你想解决什么问题
-      placeholder: 我在 … 场景下需要 …，目前只能手动 …
+      label: What problem are you solving
+      placeholder: In …, I need … and today I can only do it by hand …
     validations:
       required: true
 
   - type: textarea
     id: proposal
     attributes:
-      label: 你的设想
-      description: 期望的命令、参数或输出形态
+      label: What you have in mind
+      description: Expected command, flags or output shape
     validations:
       required: false
 
   - type: textarea
     id: alternatives
     attributes:
-      label: 考虑过的替代方案
+      label: Alternatives considered
     validations:
       required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CLI behaviour
+        - Ingestion / extraction quality
+        - Review and guardrails
+        - Editor integration (VS Code / JetBrains)
+        - Desktop IDE
+        - Docs
+        - Other
+    validations:
+      required: true

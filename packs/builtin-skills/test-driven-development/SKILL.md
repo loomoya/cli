@@ -1,6 +1,6 @@
 ---
 name: test-driven-development
-description: 实现新功能或修 bug 时先写失败测试，再写最小实现让它通过。
+description: When adding a feature or fixing a bug, write a failing test first, then the smallest implementation that makes it pass.
 aliases:
   - TDD
   - 测试驱动
@@ -21,33 +21,35 @@ tags:
   - refactor
   - regression
 examples:
+  - add tests for this function
   - 给这个函数补测试
+  - implement this with TDD
   - 用 TDD 实现这个功能
+  - write a test that fails first
   - 先写个会失败的测试
-  - 修复后加一条回归测试
 ---
 
 # Test-Driven Development
 
-**铁律：没有失败的测试，就不写生产代码。**
+**Iron rule: no failing test, no production code.**
 
-## 循环
+## The loop
 
-1. **红灯**：写一个最小测试，描述期望行为；只测一件事，名字说清行为。
-2. **确认失败**：运行测试，确认它是「因为功能缺失」失败，而不是语法错误或环境问题。
-3. **绿灯**：写刚好能通过的最少代码，不提前扩展。
-4. **确认通过**：运行该测试，同时跑项目测试命令，确保没有破坏其它测试。
-5. **重构**：只有全绿之后才清理重复、改名字、抽公共逻辑，且不新增行为。
-6. **重复**：为下一个行为写新的失败测试。
+1. **Red**: write the smallest test describing the expected behaviour. One behaviour per test; the name states what is expected in which scenario.
+2. **Confirm it fails**: run the test and confirm it fails because the behaviour is missing — not because of a syntax error or a broken environment.
+3. **Green**: write the least code that passes. Do not extend it in advance.
+4. **Confirm it passes**: run that test, then the project test command, to make sure nothing else broke.
+5. **Refactor**: only once everything is green, remove duplication, rename, extract shared logic — without adding behaviour.
+6. **Repeat**: write a new failing test for the next behaviour.
 
-## 测试质量
+## Test quality
 
-一个测试只验证一个行为；名字要能说明「什么场景下期望什么」。
-断言针对真实行为，不针对 mock 的调用次数。
-优先用真实输入，除非外部依赖不可控才用替身。
+One test verifies one behaviour, and its name states the scenario and the expectation.
+Assert on real behaviour, not on how many times a mock was called.
+Prefer real inputs; use a stand-in only when an external dependency cannot be controlled.
 
-## 红线
+## Red lines
 
-禁止先写实现再补测试。
-禁止测试一写完就直接通过却不确认它先失败过。
-禁止在红灯状态下开始重构或添加无关功能。
+Do not write the implementation first and backfill tests.
+Do not accept a test that passes on the first run without confirming it failed before.
+Do not refactor or add unrelated features while red.

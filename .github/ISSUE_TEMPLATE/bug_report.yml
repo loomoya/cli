@@ -1,55 +1,70 @@
-name: Bug 报告
-description: 报告 CLI 的可复现问题
+name: Bug report
+description: Report a reproducible problem with the CLI
 title: "[Bug] "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        请先搜索现有 Issue。安全问题不要用这个表单，见 SECURITY.md。
+        Search existing issues first. Security problems do not belong here — see
+        [SECURITY.md](https://github.com/loomoya/cli/blob/main/SECURITY.md).
 
   - type: textarea
     id: what-happened
     attributes:
-      label: 发生了什么
-      description: 实际行为与期望行为
-      placeholder: 执行 … 期望 …，实际得到 …
+      label: What happened
+      description: Actual behaviour vs. what you expected
+      placeholder: I ran … and expected …, but got …
     validations:
       required: true
 
   - type: textarea
     id: steps
     attributes:
-      label: 复现步骤
+      label: Steps to reproduce
       placeholder: |
-        1. 在空仓库执行 loomoya init .
-        2. 写入 AGENTS.md …
-        3. 执行 loomoya ingest .
+        1. loomoya init . in an empty repository
+        2. add a rule to AGENTS.md
+        3. loomoya ingest .
     validations:
       required: true
 
   - type: input
     id: version
     attributes:
-      label: 版本
-      description: 输出 `loomoya --version`
-      placeholder: 0.3.4
+      label: CLI version
+      description: Output of `loomoya --version`
+      placeholder: 0.3.28
+    validations:
+      required: true
+
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `loomoya doctor`
+      description: |
+        Paste the full output. It is the only way to see which of node / git / model service /
+        manifest / sources is actually broken on your machine — without it the first reply is
+        always "please run loomoya doctor".
+      render: shell
+      placeholder: |
+        loomoya doctor . --json
     validations:
       required: true
 
   - type: input
     id: environment
     attributes:
-      label: 运行环境
-      placeholder: macOS 15.2 / Node 22.11.0
+      label: Environment
+      placeholder: macOS 15.2 / Node 22.11.0 / zh-CN locale
     validations:
       required: true
 
   - type: textarea
     id: output
     attributes:
-      label: 报错原文
-      description: 注意先去掉令牌与隐私信息
+      label: Raw error output
+      description: Strip tokens and private data first
       render: shell
     validations:
       required: false
@@ -57,7 +72,7 @@ body:
   - type: checkboxes
     id: checks
     attributes:
-      label: 确认
+      label: Confirmation
       options:
-        - label: 我已搜索过现有 Issue
+        - label: I searched existing issues
           required: true

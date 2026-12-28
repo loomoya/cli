@@ -1,6 +1,6 @@
 ---
 name: verification-before-completion
-description: 声称任务完成之前，先跑完验证并把结果列出来；没执行过的检查不能算通过。
+description: Before claiming a task is done, run the checks and list what they actually returned; a check that was never executed cannot count as passing.
 aliases:
   - 验收
   - 完成前验证
@@ -21,31 +21,33 @@ tags:
   - typecheck
   - lint
 examples:
+  - is this change finished
   - 这个改完了吗
+  - run the checks for me
   - 帮我跑一遍检查
+  - self-check before committing
   - 提交前自检一下
-  - 确认没有回归
 ---
 
 # Verification Before Completion
 
-**铁律：没有被执行过的检查，不能在任何总结里写成「通过」。**
+**Iron rule: a check that was never executed must not appear as "passing" in any summary.**
 
-## 完成前清单
+## Checklist before saying done
 
-1. 运行项目测试命令，记录实际输出。
-2. 运行类型检查或构建命令，记录实际输出。
-3. 如果改了对外行为，确认文档或注释同步更新。
-4. 把每条检查的**命令 + 实际结果**写进总结，而不是只写「已验证」。
+1. Run the project test command and record the actual output.
+2. Run the typecheck or build command and record the actual output.
+3. If external behaviour changed, confirm the docs or comments were updated with it.
+4. Write **the command and its actual result** for every check into the summary — not just "verified".
 
-## 诚实汇报
+## Report honestly
 
-检查失败就写失败，并写清是本次改动导致的还是原本就存在。
-没跑的检查写「未执行」，不要留空让人误以为通过。
-不确定的结论要标注不确定，不用肯定语气掩盖。
+If a check failed, report the failure and say whether this change caused it or it was already there.
+If a check was not run, write "not run" — do not leave a blank that reads as a pass.
+If a conclusion is uncertain, label it uncertain instead of hiding it behind a confident tone.
 
-## 红线
+## Red lines
 
-禁止把「我之前手动试过」当成自动化检查通过。
-禁止在总结里省略失败项。
-禁止用「应该没问题」替代实际运行结果。
+Do not present "I tried it by hand earlier" as an automated check passing.
+Do not omit failing items from the summary.
+Do not replace an actual run with "should be fine".

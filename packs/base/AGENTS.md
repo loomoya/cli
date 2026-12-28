@@ -1,25 +1,26 @@
-# 工程规范（出厂基线）
+# Engineering rules (factory baseline)
 
-> 这是一个起点，不是金科玉律。请按团队实际情况修改；护栏要评审通过（active）才会生效。
+> This is a starting point, not gospel. Change it to match how your team actually works.
+> A guardrail only takes effect after it has been reviewed and approved (active).
 
-## 编码
+## Code
 
-- 禁止在生产代码中使用 `any` 类型。
-- 禁止把调试用的 `console.log` 提交到仓库。
-- 禁止在代码里硬编码密钥，统一从环境变量读取。
-- 公开函数必须写 JSDoc 注释，说明参数与返回值。
-- 优先使用 `const`，避免 `let`。
+- Do not use `any` in production code.
+- Do not commit debug `console.log` calls.
+- Do not hardcode secrets; read them from environment variables.
+- Public functions must have JSDoc describing parameters and return value.
+- Prefer `const`; avoid `let`.
 
-## 改动流程
+## Change process
 
-- 如果新增第三方依赖，必须先在变更说明里写清理由与替代方案。
-- 修改数据库 schema 时，必须提供对应的迁移脚本。
+- Adding a third-party dependency requires the reason and the alternatives considered in the change description.
+- Changing the database schema requires a matching migration script.
 
-## 术语
+## Terminology
 
-- Loomoya 是指把工程方法论编译成可运行资产的运行时。
+- Loomoya is a runtime that compiles engineering methodology into runnable assets.
 
-## 提交前验证
+## Verify before commit
 
 ```bash
 pnpm typecheck
