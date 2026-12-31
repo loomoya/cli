@@ -1,6 +1,6 @@
 {
   "name": "loomoya-cli",
-  "version": "0.3.28",
+  "version": "0.3.31",
   "type": "module",
   "description": "Loomoya runtime — compiled methodology execution, bundled single-file distribution.",
   "license": "MIT",
